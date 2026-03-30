@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Stitch "The Precise Curator" — Light theme */
+  --color-background: #faf8ff;
+  --color-foreground: #1b1b1f;
+  --color-primary: #000000;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f2f0f7;
+  --color-secondary-foreground: #1b1b1f;
+  --color-destructive: #ba1a1a;
+  --color-destructive-foreground: #ffffff;
+  --color-muted: #f2f0f7;
+  --color-muted-foreground: #76757e;
+  --color-accent: #edeaF3;
+  --color-accent-foreground: #1b1b1f;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1b1b1f;
+  --color-card: #ffffff;
+  --color-card-foreground: #1b1b1f;
+  --color-border: rgba(198, 198, 205, 0.15);
+  --color-input: rgba(198, 198, 205, 0.25);
+  --color-ring: #005ac2;
+  --color-surface-tint: #005ac2;
+
+  /* Sidebar: inverse_surface dark */
+  --color-sidebar: #283044;
+  --color-sidebar-foreground: #e2e1ec;
+  --color-sidebar-accent: rgba(255, 255, 255, 0.08);
+  --color-sidebar-accent-foreground: #ffffff;
+  --color-sidebar-muted: rgba(255, 255, 255, 0.45);
+
+  /* Charts */
+  --color-chart-1: #005ac2;
+  --color-chart-2: #00696e;
+  --color-chart-3: #6750a4;
+  --color-chart-4: #a8520c;
+  --color-chart-5: #8c4a60;
+
+  /* Ghost border */
+  --color-ghost: rgba(198, 198, 205, 0.15);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+.dark {
+  --color-background: #131316;
+  --color-foreground: #e5e1e9;
+  --color-primary: #ffffff;
+  --color-primary-foreground: #1b1b1f;
+  --color-secondary: #24232a;
+  --color-secondary-foreground: #e5e1e9;
+  --color-destructive: #ffb4ab;
+  --color-destructive-foreground: #690005;
+  --color-muted: #24232a;
+  --color-muted-foreground: #928f99;
+  --color-accent: #2d2c33;
+  --color-accent-foreground: #e5e1e9;
+  --color-popover: #1b1a20;
+  --color-popover-foreground: #e5e1e9;
+  --color-card: #1e1d23;
+  --color-card-foreground: #e5e1e9;
+  --color-border: rgba(198, 198, 205, 0.10);
+  --color-input: rgba(198, 198, 205, 0.15);
+  --color-ring: #a8c8ff;
+  --color-surface-tint: #a8c8ff;
+  --color-sidebar: #191c24;
+  --color-sidebar-foreground: #c9c5d0;
+  --color-sidebar-accent: rgba(255, 255, 255, 0.06);
+  --color-sidebar-accent-foreground: #ffffff;
+  --color-sidebar-muted: rgba(255, 255, 255, 0.35);
+  --color-chart-1: #a8c8ff;
+  --color-chart-2: #4cdbe0;
+  --color-chart-3: #cfbcff;
+  --color-chart-4: #ffb68c;
+  --color-chart-5: #ffb1c8;
+  --color-ghost: rgba(198, 198, 205, 0.08);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-ghost);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Label-sm editorial uppercase utility */
+.label-sm {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
