@@ -3,23 +3,19 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { recentOrders, type OrderStatus } from '@/data/mock-data'
+import { loadOrders, type OrderStatus } from '@/data/orders-store'
 import { cn } from '@/lib/utils'
 
 const statusVariant: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info' | 'default'> = {
-  completed: 'success',
-  processing: 'info',
-  shipped: 'warning',
-  cancelled: 'danger',
-  pending: 'default',
+  completed: 'success', processing: 'info', shipped: 'warning', cancelled: 'danger', pending: 'default',
 }
 
 const statuses: Array<OrderStatus | 'all'> = ['all', 'completed', 'processing', 'shipped', 'pending', 'cancelled']
 
 export function OrdersPage() {
+  const [orders] = useState(() => loadOrders())
   const [filter, setFilter] = useState<OrderStatus | 'all'>('all')
-
-  const filtered = filter === 'all' ? recentOrders : recentOrders.filter(o => o.status === filter)
+  const filtered = filter === 'all' ? orders : orders.filter(o => o.status === filter)
 
   return (
     <div className="space-y-6">
@@ -27,33 +23,21 @@ export function OrdersPage() {
         <h1 className="text-2xl font-bold tracking-tight">Orders</h1>
         <p className="text-sm text-muted-foreground mt-0.5">Track and manage customer orders</p>
       </div>
-
-      {/* Filter tabs */}
       <div className="flex flex-wrap gap-2">
         {statuses.map(status => (
-          <Button
-            key={status}
-            variant={filter === status ? 'default' : 'ghost'}
-            size="sm"
-            onClick={() => setFilter(status)}
-            className={cn('capitalize', filter !== status && 'text-muted-foreground')}
-          >
+          <Button key={status} variant={filter === status ? 'default' : 'ghost'} size="sm"
+            onClick={() => setFilter(status)} className={cn('capitalize', filter !== status && 'text-muted-foreground')}>
             {status}
             {status !== 'all' && (
-              <span className="ml-1.5 text-xs opacity-60">
-                ({recentOrders.filter(o => o.status === status).length})
-              </span>
+              <span className="ml-1.5 text-xs opacity-60">({orders.filter(o => o.status === status).length})</span>
             )}
           </Button>
         ))}
       </div>
-
       <Card>
         <CardHeader>
           <CardTitle>Order History</CardTitle>
-          <CardDescription>
-            Showing {filtered.length} of {recentOrders.length} orders
-          </CardDescription>
+          <CardDescription>Showing {filtered.length} of {orders.length} orders</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">
@@ -74,10 +58,7 @@ export function OrdersPage() {
                     <td className="py-2.5 font-mono text-xs text-muted-foreground">{order.id}</td>
                     <td className="py-2.5">
                       <div className="flex items-center gap-2">
-                        <Avatar
-                          initials={order.customer.split(' ').map(n => n[0]).join('')}
-                          className="h-7 w-7 text-[10px]"
-                        />
+                        <Avatar initials={order.customer.split(' ').map(n => n[0]).join('')} className="h-7 w-7 text-[10px]" />
                         <span className="font-medium">{order.customer}</span>
                       </div>
                     </td>
@@ -85,9 +66,7 @@ export function OrdersPage() {
                     <td className="py-2.5 text-muted-foreground hidden sm:table-cell">{order.date}</td>
                     <td className="py-2.5 text-right font-medium tabular-nums">${order.amount.toLocaleString()}</td>
                     <td className="py-2.5 text-center">
-                      <Badge variant={statusVariant[order.status]}>
-                        {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
-                      </Badge>
+                      <Badge variant={statusVariant[order.status]}>{order.status.charAt(0).toUpperCase() + order.status.slice(1)}</Badge>
                     </td>
                   </tr>
                 ))}

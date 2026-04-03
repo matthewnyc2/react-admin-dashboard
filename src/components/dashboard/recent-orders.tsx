@@ -1,7 +1,8 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Avatar } from '@/components/ui/avatar'
-import { recentOrders, type OrderStatus } from '@/data/mock-data'
+import { loadOrders } from '@/data/load-orders'
+import type { OrderStatus } from '@/data/types'
 
 const statusVariant: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'info' | 'default'> = {
   completed: 'success',
@@ -12,6 +13,8 @@ const statusVariant: Record<OrderStatus, 'success' | 'warning' | 'danger' | 'inf
 }
 
 export function RecentOrders() {
+  const recentOrders = loadOrders()
+
   return (
     <Card>
       <CardHeader>
@@ -47,7 +50,7 @@ export function RecentOrders() {
                     </div>
                   </td>
                   <td className="py-2.5 text-muted-foreground hidden md:table-cell">{order.product}</td>
-                  <td className="py-2.5 text-right font-medium">${order.amount.toLocaleString()}</td>
+                  <td className="py-2.5 text-right font-medium">\${order.amount.toLocaleString()}</td>
                   <td className="py-2.5 text-center">
                     <Badge variant={statusVariant[order.status]}>
                       {order.status.charAt(0).toUpperCase() + order.status.slice(1)}

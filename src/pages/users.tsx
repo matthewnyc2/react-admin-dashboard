@@ -4,17 +4,16 @@ import { Badge } from '@/components/ui/badge'
 import { Avatar } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { users } from '@/data/mock-data'
+import { loadUsers } from '@/data/users-store'
 import { Search, UserPlus } from 'lucide-react'
 
 export function UsersPage() {
+  const [users] = useState(() => loadUsers())
   const [search, setSearch] = useState('')
-
-  const filtered = users.filter(
-    u =>
-      u.name.toLowerCase().includes(search.toLowerCase()) ||
-      u.email.toLowerCase().includes(search.toLowerCase()) ||
-      u.role.toLowerCase().includes(search.toLowerCase()),
+  const filtered = users.filter(u =>
+    u.name.toLowerCase().includes(search.toLowerCase()) ||
+    u.email.toLowerCase().includes(search.toLowerCase()) ||
+    u.role.toLowerCase().includes(search.toLowerCase())
   )
 
   return (
@@ -24,12 +23,8 @@ export function UsersPage() {
           <h1 className="text-2xl font-bold tracking-tight">Users</h1>
           <p className="text-sm text-muted-foreground mt-0.5">Manage user accounts and permissions</p>
         </div>
-        <Button>
-          <UserPlus className="h-4 w-4" />
-          Add User
-        </Button>
+        <Button><UserPlus className="h-4 w-4" />Add User</Button>
       </div>
-
       <Card>
         <CardHeader>
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -39,12 +34,7 @@ export function UsersPage() {
             </div>
             <div className="relative sm:ml-auto w-full sm:w-64">
               <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder="Search users..."
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                className="pl-8"
-              />
+              <Input placeholder="Search users..." value={search} onChange={e => setSearch(e.target.value)} className="pl-8" />
             </div>
           </div>
         </CardHeader>
@@ -71,23 +61,13 @@ export function UsersPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="py-2.5 hidden md:table-cell">
-                      <Badge variant="default">{user.role}</Badge>
-                    </td>
-                    <td className="py-2.5">
-                      <Badge variant={user.status === 'active' ? 'success' : 'default'}>
-                        {user.status}
-                      </Badge>
-                    </td>
+                    <td className="py-2.5 hidden md:table-cell"><Badge variant="default">{user.role}</Badge></td>
+                    <td className="py-2.5"><Badge variant={user.status === 'active' ? 'success' : 'default'}>{user.status}</Badge></td>
                     <td className="py-2.5 text-muted-foreground hidden sm:table-cell">{user.lastActive}</td>
                   </tr>
                 ))}
                 {filtered.length === 0 && (
-                  <tr>
-                    <td colSpan={4} className="py-8 text-center text-muted-foreground">
-                      No users found matching "{search}"
-                    </td>
-                  </tr>
+                  <tr><td colSpan={4} className="py-8 text-center text-muted-foreground">No users found matching &ldquo;{search}&rdquo;</td></tr>
                 )}
               </tbody>
             </table>

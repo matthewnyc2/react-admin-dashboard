@@ -103,6 +103,7 @@ export function Sidebar({ collapsed, onToggle, onMobileClose }: SidebarProps) {
         </button>
         <button
           onClick={onToggle}
+          aria-label="Toggle sidebar"
           className={cn(
             'hidden lg:flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-foreground/70 hover:bg-white/[0.05] hover:text-white transition-all duration-150 cursor-pointer',
             collapsed && 'justify-center px-2',

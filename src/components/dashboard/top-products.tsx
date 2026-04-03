@@ -1,7 +1,8 @@
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
-import { products } from '@/data/mock-data'
+import { loadProducts } from '@/data/load-products'
 
 export function TopProducts() {
+  const products = loadProducts()
   const sorted = [...products].sort((a, b) => b.sales - a.sales).slice(0, 5)
   const maxSales = sorted[0]?.sales ?? 1
 
@@ -26,10 +27,7 @@ export function TopProducts() {
                 <div className="mt-1.5 h-1 w-full rounded-full bg-muted">
                   <div
                     className="h-full rounded-full transition-all"
-                    style={{
-                      width: `${(product.sales / maxSales) * 100}%`,
-                      backgroundColor: 'var(--color-surface-tint)',
-                    }}
+                    style={{ width: (product.sales / maxSales * 100) + '%', backgroundColor: 'var(--color-surface-tint)' }}
                   />
                 </div>
               </div>
